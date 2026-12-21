@@ -1,42 +1,21 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# 8-bit loadable up/down counter
 
-# Tiny Tapeout Verilog Project Template
+**Week 1 · Design for silicon · Tiny Tapeout SKY130 · Shaik Mastan**
 
-- [Read the documentation for project](docs/info.md)
+[![RTL tests](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/test.yaml) [![Documentation](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml) [![GDS build](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml)
 
-## What is Tiny Tapeout?
+This Verilog counter loads an 8-bit value, counts up or down, and holds its value when paused. Reset is active low and synchronous. The ZERO output shows when the count is zero. WRAP marks the cycle when the count crosses from 255 to 0 or from 0 to 255.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+The design fits one 1×1 Tiny Tapeout tile. The top module is `tt_um_mastanshaik_cmyk_counter`.
 
-To learn more and get started, visit https://tinytapeout.com.
+## Week 1 files
 
-## Set up your Verilog project
+| File | Purpose |
+| --- | --- |
+| [docs/week1.md](docs/week1.md) | Pinout, example waveform and test results |
+| [src/project.v](src/project.v) | Synthesizable counter RTL |
+| [test/test.py](test/test.py) | Five cocotb tests |
+| [info.yaml](info.yaml) | Module name, source file, tile size and pin assignments |
+| [docs/info.md](docs/info.md) | Operating instructions for the Tiny Tapeout datasheet |
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
-
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+[Run the RTL tests](test/README.md) · [View GitHub Actions](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions) · [Tiny Tapeout template](https://github.com/TinyTapeout/ttsky-verilog-template)
