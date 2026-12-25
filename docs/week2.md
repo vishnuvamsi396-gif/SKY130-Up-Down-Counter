@@ -11,6 +11,8 @@ Synthesis maps the counter RTL to a gate-level netlist of SKY130 standard cells.
 
 GDS run #8 used commit `731584f` with top module `tt_um_vishnuvamsi_counter`. GDS, precheck and gate-level test completed successfully. Precheck passed 19/19 tests; the gate-level test passed 5/5. The viewer deployment job failed due to a concurrent GitHub Pages deployment; a later deployment served the renamed model.
 
+A later run, #11 at commit `a77a982`, succeeded in all four jobs: GDS, precheck, gate-level test and viewer. It reported the same routing utilisation and wire length shown below.
+
 | Metric | Result |
 | --- | ---: |
 | Routing utilisation | 5.394% |
