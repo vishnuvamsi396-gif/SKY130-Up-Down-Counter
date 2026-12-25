@@ -1,12 +1,14 @@
 # 8-bit loadable up/down counter
 
-**Week 1 · Design for silicon · Tiny Tapeout SKY130 · Shaik Mastan**
+**Week 2 · Synthesis, place and route · Kalavakolanu Jaya Siva Vishnu Vamsi**
 
-[![RTL tests](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/test.yaml) [![Documentation](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/docs.yaml) [![GDS build](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml/badge.svg?branch=main)](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions/workflows/gds.yaml)
+Based on an imported counter design. See the [Week 2 report](docs/week2.md) for the flow results and layout views.
+
+
 
 This Verilog counter loads an 8-bit value, counts up or down, and holds its value when paused. Reset is active low and synchronous. The ZERO output shows when the count is zero. WRAP marks the cycle when the count crosses from 255 to 0 or from 0 to 255.
 
-The design fits one 1×1 Tiny Tapeout tile. The top module is `tt_um_mastanshaik_cmyk_counter`.
+The design fits one 1x1 Tiny Tapeout tile.
 
 ## Week 1 files
 
