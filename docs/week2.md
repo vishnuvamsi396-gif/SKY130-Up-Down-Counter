@@ -5,40 +5,38 @@ Prepared by: Kalavakolanu Jaya Siva Vishnu Vamsi
 
 ## Flow
 
-Synthesis translates the counter RTL into a gate-level netlist mapped to SKY130 standard cells. Floorplanning defines the core and power distribution. Placement arranges cells in rows; clock-tree synthesis distributes the clock; routing connects cells and pins with metal. The resulting layout is exported as GDS and checked before submission.
+Synthesis maps the counter RTL to a gate-level netlist of SKY130 standard cells. Floorplanning defines the core and power distribution. Placement arranges cells in rows; clock-tree synthesis distributes the clock; routing connects cells and pins with metal. The layout is exported as GDS and checked using DRC, layout and netlist checks.
 
-## Results
+## Run results
 
-The Tiny Tapeout GDS run #2 for commit 394add3 completed successfully. The GDS, precheck, gate-level test and viewer stages were green. Precheck passed 19/19 tests, including Magic DRC, KLayout checks, pins, power, boundary and Verilog syntax. Gate-level tests passed 5/5.
+GDS run #8 used commit `731584f` with top module `tt_um_vishnuvamsi_counter`. GDS, precheck and gate-level test completed successfully. Precheck passed 19/19 tests; the gate-level test passed 5/5. The viewer deployment job failed due to a concurrent GitHub Pages deployment; a later deployment served the renamed model.
 
-| Metric | Reported value |
+| Metric | Result |
 | --- | ---: |
-| Routing utilisation | 6.041% |
-| Wire length | 2430 µm |
-| Logic and other cells excluding fill and tap | 119 |
-| Fill cells | 4186 |
+| Routing utilisation | 5.394% |
+| Wire length | 2234 µm |
+| Standard cells excluding fill and tap | 124 |
+| Fill cells | 1427 |
 | Tap cells | 225 |
 
-### Cell usage
-
-| Category | Count |
+| Cell category | Count |
 | --- | ---: |
-| Combo logic | 33 |
-| Buffer | 28 |
+| Buffer | 38 |
+| Combo logic | 31 |
 | Misc | 14 |
-| AND | 11 |
-| OR | 9 |
-| NAND | 9 |
-| Flip flops | 9 |
-| NOR | 4 |
+| NAND | 13 |
+| NOR | 13 |
+| Flip-flops | 9 |
+| OR | 3 |
 | Multiplexer | 2 |
+| AND | 1 |
 
-The expanded linter summary identified Verilator 5.044 and displayed no warning text. This observation is limited to that summary.
+## Observed warnings
+
+The GDS log noted that DISPLAY was unset, so GUI features were unavailable, and OpenROAD reported STA-1171 for `default_fanout_load=0`. Magic reported duplicate instances in two SKY130 IO library cells (`sio_hotswap_latch` and `sio_res_weak`) and ignored the extras. The precheck log noted a Nix search-path download error and fell back to the environment bash; the job nevertheless passed. These are observed messages, not an exhaustive warning audit.
 
 ## Layout views
 
-The screenshots show the physical layout and a closer view of the standard-cell rows, power rails and routed logic.
+![Top-down layout of the renamed counter](week2-layout-new.png)
 
-![Layout overview](week2-layout.png)
-
-![Standard cells and logic](week2-logic.png)
+![Closer view of the counter layout](week2-logic-new.png)
