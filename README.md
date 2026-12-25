@@ -20,4 +20,7 @@ The design fits one 1x1 Tiny Tapeout tile.
 | [info.yaml](info.yaml) | Module name, source file, tile size and pin assignments |
 | [docs/info.md](docs/info.md) | Operating instructions for the Tiny Tapeout datasheet |
 
-[Run the RTL tests](test/README.md) · [View GitHub Actions](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter/actions) · [Tiny Tapeout template](https://github.com/TinyTapeout/ttsky-verilog-template)
+[Run the RTL tests](test/README.md) · [View GitHub Actions](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/actions) · [Tiny Tapeout template](https://github.com/TinyTapeout/ttsky-verilog-template)
+
+## Physical design flow
+Synthesis maps RTL to a gate-level netlist of SKY130 standard cells. Floorplanning defines the core area, pin locations and power distribution. Placement arranges cells in rows while considering timing and congestion. Clock-tree synthesis builds a buffered clock network to reach sequential cells with controlled skew. Routing connects cells and pins through metal and vias. DRC checks layout geometry against manufacturing rules; LVS compares extracted layout connectivity with the intended netlist.
