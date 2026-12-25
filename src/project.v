@@ -2,7 +2,7 @@
 // Eight-bit loadable counter for one Tiny Tapeout SKY130 tile.
 `default_nettype none
 
-module tt_um_mastanshaik_cmyk_counter (
+module tt_um_vishnuvamsi_counter (
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
     input  wire [7:0] uio_in,
