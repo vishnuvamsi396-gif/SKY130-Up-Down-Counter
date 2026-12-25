@@ -33,3 +33,5 @@ The functional test workflow passed for cc97245 and db7cb8c. The test checks the
 The registered-zero design was rebuilt at 5 ns in GDS run #22 (db7cb8c). Its worst setup slack across nine corners was +1.167717 ns at max_ss_100C_1v60, with zero setup TNS and violations at that corner. The min_ff_n40C_1v95 hold slack was +0.131594 ns with no hold violations there. GDS, precheck, gate-level test, viewer, RTL test and docs workflows passed.
 
 At 5 ns, the unoptimized baseline had +0.092657 ns worst setup slack; the registered-zero run had +1.167717 ns, an improvement of 1.075060 ns. Physical instance count increased from 1776 to 1800. These are separate post-PNR builds, so placement and routing also differ.
+
+![Passing 5 ns GDS workflow](week3-gds-5ns.png)
