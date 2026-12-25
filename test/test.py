@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Port-level tests for tt_um_mastanshaik_cmyk_counter in RTL and gate simulations."""
+"""Port-level tests for tt_um_vishnuvamsi_counter in RTL and gate simulations."""
 
 import random
 
