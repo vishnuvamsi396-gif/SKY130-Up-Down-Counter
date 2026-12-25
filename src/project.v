@@ -19,28 +19,32 @@ module tt_um_vishnuvamsi_counter (
 
     reg [7:0] count;
     reg       wrap;
+    reg        zero;
 
     // Reset is sampled only at a rising edge, even when the tile is disabled.
     always @(posedge clk) begin
         if (!rst_n) begin
             count <= 8'h00;
             wrap  <= 1'b0;
+            zero <= 1'b1;
         end else begin
             // A load or pause after a wrap must clear the event flag.
             wrap <= 1'b0;
             if (ena && load) begin
                 count <= ui_in;
+                zero <= (ui_in == 8'h00);
             end else if (ena && run) begin
                 // Nonblocking assignments compare the pre-edge count.
                 count <= down ? count - 8'd1 : count + 8'd1;
                 wrap  <= down ? (count == 8'h00) : (count == 8'hFF);
+                zero <= down ? (count == 8'h01) : (count == 8'hff);
             end
         end
     end
 
     assign uo_out  = count;
     assign uio_oe  = 8'b1100_0000;
-    assign uio_out = {wrap, (count == 8'h00), 6'b0};
+    assign uio_out = {wrap, zero, 6'b0};
 
     // UIO 3..5 are spare inputs. UIO 6..7 are driven by this design.
     wire _unused = &{uio_in[7:3], 1'b0};
