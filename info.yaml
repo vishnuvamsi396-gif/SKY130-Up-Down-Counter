@@ -1,13 +1,13 @@
 # Tiny Tapeout SKY130
 project:
   title: "8-bit loadable up/down counter"
-  author: "Shaik Mastan"
+  author: "Kalavakolanu Jaya Siva Vishnu Vamsi (Week 2)"
   discord: ""
   description: "Synchronous 8-bit counter with parallel load, pause, zero detection and a one-cycle wrap flag."
   language: "Verilog"
   clock_hz: 1000000
   tiles: "1x1"
-  top_module: "tt_um_mastanshaik_cmyk_counter"
+  top_module: "tt_um_vishnuvamsi_counter"
   source_files:
     - "project.v"
 
