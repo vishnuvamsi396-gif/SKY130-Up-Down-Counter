@@ -6,6 +6,27 @@ The registered-ZERO counter met the **5 ns clock constraint** in all nine report
 
 These results come from [commit fe5878a](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/commit/fe5878ad17185758a85875cf0292a72449dd9f4e) on 25 December 2026. [GDS run 26](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/actions/runs/51807185139) used LibreLane 3.1.0 with the sky130A process and top module `tt_um_vishnuvamsi_counter`.
 
+[Demo video · 55 s, MP4](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/raw/main/docs/counter-demo.mp4) · [GDS artifact · tt_submission](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/actions/runs/51807185139/artifacts/17857215916) · [GDS run 26](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/actions/runs/51807185139)
+
+## Counter block diagram
+
+![Control priority, next-state logic, count feedback and registered flags](counter-blocks.png)
+
+## Pinout
+
+| Signal | Direction | Function |
+| --- | --- | --- |
+| `clk`, `rst_n`, `ena` | In | Rising edge, synchronous active-low reset, tile enable |
+| `ui_in[7:0]` | In | Byte loaded on an enabled LOAD edge |
+| `uio_in[0]`, `[1]`, `[2]` | In | RUN, LOAD and DOWN. LOAD has priority over RUN. |
+| `uio_in[5:3]` | In | Spare inputs |
+| `uo_out[7:0]` | Out | Count after the active edge |
+| `uio_out[6]`, `[7]` | Out | ZERO for count 0, WRAP for a boundary crossing. `uio_oe = 8'hC0`. |
+
+The `wrap_and_zero` test loads 254 and increments twice. On the second increment the count rolls to 0 and both flags assert. A pause holds 0 and ZERO but clears WRAP. Counting down from 0 then sets WRAP while ZERO clears. The test checks three full buses, including output enables.
+
+In gate simulation a flip-flop can start at X because its state is unknown until reset. The testbench keeps `rst_n` low for three rising edges before checking the pins. It rejects unresolved X or Z bits at every sample. The [gate-level job](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/actions/runs/51807185139/job/160164800696) and [precheck job](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/actions/runs/51807185139/job/160164800728) both succeeded.
+
 ## Functional checks
 
 The [cocotb suite](../test/test.py) drives inputs on the falling edge of a 1 MHz clock, then checks the count, both flags and the output-enable mask 200 ns after the next rising edge. Both sets of results came from this commit.
@@ -58,6 +79,7 @@ The [flow configuration](../src/config.json) skips the standalone KLayout DRC an
 | Synthesized cells and cell area | 115 cells, 887.10 µm² |
 | Placed cells excluding fill and tap | 141, including 10 flip-flops |
 | Fill and tap cells | 1,434 fill and 225 tap |
+| Post-route core utilisation | 8.5723% from `design__instance__utilization` (0.085723) |
 | Total physical instances | 1,800 |
 | Detailed routing | 2,535 µm of wire and 928 vias |
 | [Nominal power estimate](run-26/power.txt) at 25 °C and 1.80 V | 0.3385 mW |
@@ -71,3 +93,19 @@ The 10 flip-flops hold eight count bits, ZERO and WRAP. The [earlier layout](wee
 3. In `GDS_logs`, compare `runs/wokwi/final/metrics.json` with the post-route timing summary in `57-openroad-stapostpnr`, Magic report in `64-magic-drc` and LVS report in `68-netgen-lvs`. The [saved evidence](run-26/) includes the first path from each limiting timing report, the static render and the precheck results.
 
 The main lesson from this build is that a counter can return the correct bytes in simulation yet miss a clock constraint. The 3 ns experiment showed that difference. At 5 ns the same functional checks pass and the routed circuit also has positive setup and hold margins.
+
+## 3D layout walkthrough
+
+![Exploded view of SKY130 local interconnect and metal layers 1 to 4](routing-3d.png)
+
+The [captioned demo](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/raw/main/docs/counter-demo.mp4) covers the RTL at 0:00, the rollover sequence at 0:06, cocotb at 0:16, timing at 0:23, physical checks at 0:31 and the 3D layout at 0:38.
+
+The exploded view uses top-level routing polygons from the 5 ns [run 22 design](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/tree/db7cb8c3206661cd97ad45ec85526ea37025c0a7). The [changes up to run 26](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/compare/db7cb8c3206661cd97ad45ec85526ea37025c0a7...fe5878ad17185758a85875cf0292a72449dd9f4e) were documentation only. Cell markers show approximate footprints at the GDS placement origins. Layer gaps are exaggerated for visibility. Vias and cell interiors are omitted. The top view and sign-off figures above are from run 26.
+
+## What I would change next
+
+I would replace the fallback I/O assumptions with board-specific input delays and output loads. I would then rebuild at 4.5, 4.0 and 3.5 ns and compare the worst setup and hold paths at every corner. The first path to investigate is the carry logic from count bit 5 to bit 7. Each trial should repeat the gate tests so that a faster implementation still produces ZERO and WRAP on the correct edge.
+
+## Design history
+
+The project began with an [imported counter](https://github.com/mastanshaik-cmyk/SKY130-Up-Down-Counter) built on the Tiny Tapeout template. The [timing study](week3.md) describes how the zero detector changed. This report covers the revised design and its verification. The [GDS artifact](https://github.com/vishnuvamsi396-gif/SKY130-Up-Down-Counter/actions/runs/51807185139/artifacts/17857215916) requires a GitHub sign-in and expires under GitHub’s retention policy. The checked-in reports remain accessible.
